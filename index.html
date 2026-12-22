@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>日語直播即時字幕工作站 v7.2</title>
+  <title>日語直播即時字幕工作站 v8</title>
   <style id="main-style">
     /* ==================== 主題變數系統 ==================== */
     :root, [data-theme="white-3skm"] {
@@ -126,7 +126,7 @@
     }
     .brand-title {
       font-size: 16px; font-weight: 800; letter-spacing: 0.03em;
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .ver-pill {
       font-size: 11px; padding: 2px 6px; border-radius: 3px;
@@ -148,7 +148,7 @@
       margin-bottom: 12px; border: 1px solid var(--border);
       box-shadow: var(--shadow); position: relative; z-index: 5;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
     .row:last-child { margin-bottom: 0; }
     label { font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px; }
@@ -159,12 +159,12 @@
       outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { height: 74px; resize: vertical; font-family: inherit; line-height: 1.45; }
+    textarea { height: 115px; resize: vertical; font-family: inherit; line-height: 1.45; }
 
     button.act-btn {
       background: var(--primary); color: var(--primary-fg); border: 1px solid var(--primary);
       padding: 10px 14px; border-radius: var(--radius); font-weight: 700;
-      cursor: pointer; font-size: 13px; flex: 1; min-width: 115px;
+      cursor: pointer; font-size: 13px; flex: 1; min-width: 112px;
       touch-action: manipulation; user-select: none; -webkit-user-select: none;
     }
     button.act-btn:active { opacity: 0.75; transform: scale(0.99); }
@@ -172,6 +172,14 @@
     button.mobile-btn { background: var(--btn-mic); color: var(--btn-mic-fg); border-color: var(--btn-mic); }
     button.secondary { background: var(--surface-sub); color: var(--text); border-color: var(--border-soft); }
     button.danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); flex: 0 0 auto; min-width: 72px; }
+
+    .topic-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: var(--surface-sub); border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 7px 10px; margin-bottom: 10px;
+    }
+    .topic-bar label { margin: 0; white-space: nowrap; color: var(--accent-ai); font-weight: 700; }
+    .topic-bar input { flex: 1; min-width: 220px; background: var(--surface); }
 
     .diag-box {
       background: var(--surface-sub); border-left: 3px solid var(--accent-ja);
@@ -181,17 +189,17 @@
     }
     .vol-wrap {
       display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: tabular-nums; flex-wrap: wrap;
     }
     .vol-bar-bg {
-      flex: 1; height: 9px; background: var(--surface-sub); border: 1px solid var(--border-soft);
+      flex: 1; min-width: 120px; height: 9px; background: var(--surface-sub); border: 1px solid var(--border-soft);
       border-radius: 2px; overflow: hidden; position: relative;
     }
     .vol-bar-fill { width: 0%; height: 100%; background: var(--accent-ja); transition: width 0.06s; }
     .vol-bar-fill.speaking { background: var(--btn-mic); }
     .vad-marker {
       position: absolute; top: 0; bottom: 0; width: 2px; background: var(--danger);
-      left: 15%; z-index: 2; pointer-events: none;
+      left: 20%; z-index: 2; pointer-events: none;
     }
 
     .pipeline-bar { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; margin-top: 8px; font-size: 11px; }
@@ -204,6 +212,7 @@
     .badge.polish { border-color: var(--accent-ai); color: var(--accent-ai); }
     .badge.error { border-color: var(--danger); color: var(--danger); }
 
+    /* ==================== 主字幕顯示框 (同步套用至 PiP 懸浮窗) ==================== */
     #subtitle-wrapper { width: 100%; position: relative; z-index: 1; margin-bottom: 12px; }
     #subtitle-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -215,7 +224,7 @@
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: var(--top-stripe);
     }
-    .sub-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .sub-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
     .sub-tag {
       font-size: calc(11px * var(--font-scale));
       padding: 2px 6px; border-radius: 2px; font-weight: 700;
@@ -230,7 +239,7 @@
       color: var(--text); line-height: 1.45; word-break: break-word;
       border-bottom: 1px solid var(--border-soft); padding-bottom: 7px;
     }
-    .ja-prev { color: var(--text-faint); font-size: 0.86em; display: block; margin-bottom: 3px; }
+    .ja-prev { color: var(--text-faint); font-size: 0.85em; display: block; margin-bottom: 3px; }
     .ja-pending { color: var(--text); font-weight: 700; }
 
     .zh-draft-box {
@@ -247,8 +256,8 @@
     }
 
     .zh-polish-scroll {
-      max-height: calc(185px * var(--font-scale) + 65px);
-      min-height: 80px;
+      max-height: calc(190px * var(--font-scale) + 70px);
+      min-height: 85px;
       overflow-y: auto;
       padding-right: 4px;
       display: flex; flex-direction: column; gap: 7px;
@@ -275,6 +284,18 @@
       color: var(--text-faint); margin-right: 6px; font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
+    .sov-badge {
+      font-size: calc(10px * var(--font-scale));
+      color: var(--accent-ai); background: var(--surface);
+      border: 1px solid var(--accent-ai); border-radius: 2px;
+      padding: 0 4px; margin-left: 6px; font-weight: 600;
+    }
+
+    .prompt-preview {
+      font-size: 11px; color: var(--text-muted); background: var(--surface-sub);
+      border: 1px dashed var(--border-soft); border-radius: var(--radius);
+      padding: 6px 9px; margin-top: 6px; line-height: 1.4; word-break: break-all;
+    }
 
     details summary { cursor: pointer; color: var(--text); font-size: 13px; font-weight: 700; margin-bottom: 8px; user-select: none; }
   </style>
@@ -282,10 +303,11 @@
 <body>
 
 <div class="container">
+  <!-- 頂部品牌與主題切換 -->
   <div class="topbar">
     <div class="brand-title">
       <span>日語直播即時字幕工作站</span>
-      <span class="ver-pill">v7.2 · 背壓合併與精準冷卻版</span>
+      <span class="ver-pill">v8 · 口譯級防漏句雙模型引擎</span>
     </div>
     <div class="theme-switcher" id="themeSwitcher">
       <button type="button" class="theme-btn active" data-set-theme="white-3skm">日系雜誌白</button>
@@ -295,11 +317,12 @@
     </div>
   </div>
 
+  <!-- 主字幕框 -->
   <div id="subtitle-wrapper">
     <div id="subtitle-box">
       <div class="ja-line">
         <div class="sub-header">
-          <span class="sub-tag tag-ja">STAGE 1 · 日文聽寫與分人</span>
+          <span class="sub-tag tag-ja">STAGE 1 · 日文精準聽寫 (雙模型去幻覺)</span>
           <span id="jaPrevText" class="ja-prev"></span>
         </div>
         <div id="jaText" class="ja-pending">填入 Groq API Key 後，點擊下方「擷取分頁音訊」或「麥克風收音」開始</div>
@@ -307,114 +330,124 @@
 
       <div class="zh-draft-box">
         <div class="sub-header">
-          <span class="sub-tag tag-gt">STAGE 2 · Google 初翻預覽 (近 3 句)</span>
+          <span class="sub-tag tag-gt">STAGE 2 · Google 即時預覽 (僅供預覽，不污染 AI)</span>
         </div>
         <div id="zhDraftList">
-          <div class="gt-item-latest">等待日文語句累積達標後自動翻譯...</div>
+          <div class="gt-item-latest">等待日文語句累積後快速預覽...</div>
         </div>
       </div>
 
       <div style="display:flex; flex-direction:column; flex:1; min-height:0;">
         <div class="sub-header" style="justify-content:space-between;">
-          <span class="sub-tag tag-ai">STAGE 3 · AI 語氣分流潤飾 (可上下滾動回顧)</span>
+          <span class="sub-tag tag-ai">STAGE 3 · AI 日文直譯潤飾 (SOV縫合 · 聲學分人)</span>
           <span style="font-size:11px; color:var(--text-faint);" id="scrollHint">自動置底</span>
         </div>
         <div class="zh-polish-scroll" id="zhPolishScroll">
-          <div class="ai-msg-item latest">等待初翻累積後進行同音糾錯與多人對話分流...</div>
+          <div class="ai-msg-item latest">等待日文原句累積後進行去重縫合、同音糾錯與口譯潤飾...</div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 主控操作面板 -->
   <div class="panel">
+    <!-- 今日直播主題簡報欄 (免展開設定隨時改) -->
+    <div class="topic-bar">
+      <label for="liveTopicInput">今日直播簡報：</label>
+      <input type="text" id="liveTopicInput" placeholder="例：3SKM 雜談 / 遊戲：Minecraft / 話題：1st Live ONE OFF 與生日音聲（即時套用於 AI 上下文）" />
+    </div>
+
     <div class="row">
       <button type="button" id="startTabBtn" class="act-btn">電腦：擷取分頁音訊</button>
       <button type="button" id="startMicBtn" class="act-btn mobile-btn">手機：麥克風收音</button>
       <button type="button" id="calibrateBtn" class="act-btn secondary" style="flex:0.65;" disabled>校準背景底噪</button>
-      <button type="button" id="pauseBtn" class="act-btn secondary" style="flex:0.55;" disabled>暫停收音</button>
-      <button type="button" id="pipBtn" class="act-btn secondary" style="flex:0.65;">彈出懸浮窗</button>
-      <button type="button" id="exportBtn" class="act-btn secondary" style="flex:0.5;">匯出 TXT</button>
+      <button type="button" id="pauseBtn" class="act-btn secondary" style="flex:0.52;" disabled>暫停收音</button>
+      <button type="button" id="pipBtn" class="act-btn secondary" style="flex:0.62;">彈出懸浮窗</button>
+      <button type="button" id="exportBtn" class="act-btn secondary" style="flex:0.48;">匯出 TXT</button>
       <button type="button" id="stopBtn" class="act-btn danger" disabled>停止</button>
     </div>
 
     <div class="row" style="background:var(--surface-sub); padding:8px 10px; border:1px solid var(--border-soft); border-radius:var(--radius); margin-top:6px;">
       <span style="font-size:12px; font-weight:700;">字幕縮放：</span>
-      <input type="range" id="fontScaleSlider" min="0.35" max="2.2" step="0.05" value="0.85" style="flex:1; min-width:95px; cursor:pointer;" />
-      <span id="fontScaleVal" style="font-size:12px; font-weight:700; min-width:42px; text-align:right; font-variant-numeric:tabular-nums;">85%</span>
+      <input type="range" id="fontScaleSlider" min="0.35" max="2.2" step="0.05" value="0.85" style="flex:1; min-width:90px; cursor:pointer;" />
+      <span id="fontScaleVal" style="font-size:12px; font-weight:700; min-width:40px; text-align:right; font-variant-numeric:tabular-nums;">85%</span>
 
-      <span style="font-size:12px; font-weight:700; margin-left:10px;">VAD 靈敏度 (越高越防BGM)：</span>
-      <input type="range" id="vadThresholdSlider" min="0.004" max="0.060" step="0.001" value="0.015" style="flex:1; min-width:95px; cursor:pointer;" />
-      <span id="vadThresholdVal" style="font-size:12px; font-weight:700; min-width:46px; text-align:right; font-variant-numeric:tabular-nums;">0.015</span>
+      <span style="font-size:12px; font-weight:700; margin-left:10px;">人聲 VAD 門檻 (280~3kHz)：</span>
+      <input type="range" id="vadThresholdSlider" min="0.003" max="0.055" step="0.001" value="0.012" style="flex:1; min-width:90px; cursor:pointer;" />
+      <span id="vadThresholdVal" style="font-size:12px; font-weight:700; min-width:44px; text-align:right; font-variant-numeric:tabular-nums;">0.012</span>
     </div>
 
-    <div class="diag-box" id="diagBox">系統就緒：已啟用嚴格節流閥（防 20 RPM 超限）與冷卻期自動合併音訊機制。</div>
+    <div class="diag-box" id="diagBox">系統就緒：v8 已啟用人聲帶通濾波 VAD、科學去幻覺、雙 Whisper 輪替（200次/日）與日文直譯潤飾。</div>
 
     <div class="vol-wrap">
-      <span>收音音量：</span>
+      <span>人聲頻段能量：</span>
       <div class="vol-bar-bg">
-        <div class="vad-marker" id="vadMarker" title="紅色線為 VAD 觸發門檻"></div>
+        <div class="vad-marker" id="vadMarker" title="紅色線為人聲頻段 VAD 觸發門檻"></div>
         <div class="vol-bar-fill" id="volBar"></div>
       </div>
-      <span id="volVal" style="min-width:34px; text-align:right;">0%</span>
+      <span id="volVal" style="min-width:38px; text-align:right;">0.000</span>
       <span id="vadStateLabel" style="font-weight:700; color:var(--text-muted);">[靜音待機]</span>
-      <span id="panInfo" style="color:var(--accent-ja);">[聲道: 置中]</span>
+      <span id="acousticInfo" style="color:var(--accent-ja);">[聲學: --]</span>
     </div>
 
     <div class="pipeline-bar">
       <span class="badge" id="badgeJa">1. 日文聽寫: 待機</span>
-      <span class="badge" id="badgeQueue">佇列/節流: 0 待送</span>
-      <span class="badge" id="badgeGt">2. Google初翻: 待機</span>
-      <span class="badge" id="badgeAi">3. AI潤飾: 待機</span>
+      <span class="badge" id="badgeModel">Whisper 槽位: 雙模型輪替</span>
+      <span class="badge" id="badgeQueue">佇列/合併: 0 段</span>
+      <span class="badge" id="badgeGt">2. 初翻預覽: 待機</span>
+      <span class="badge" id="badgeAi">3. AI直譯潤飾: 待機</span>
     </div>
   </div>
 
+  <!-- 進階設定面板 -->
   <div class="panel">
     <details open id="settingsDetails">
-      <summary>API 金鑰、VAD 斷句與專屬術語設定</summary>
-      
+      <summary>API 金鑰、雙模型策略、VAD 斷句與專屬術語設定</summary>
+
       <div class="row" style="margin-top: 8px;">
-        <div style="flex: 1; min-width: 210px;">
-          <label>1. Groq API Key (必填，可用英文逗號分隔多組 Key 輪詢翻倍額度)</label>
-          <input type="password" id="groqKeyInput" placeholder="貼上 gsk_... (多組可用 , 隔開)" />
+        <div style="flex: 1.2; min-width: 210px;">
+          <label>1. Groq API Key (必填，支援英文逗號分隔多組不同帳號 Key 疊加額度)</label>
+          <input type="password" id="groqKeyInput" placeholder="貼上 gsk_... (不同帳號 Key 可用 , 隔開)" />
         </div>
-        <div style="flex: 1; min-width: 210px;">
-          <label>2. Gemini API Key (選填，用於階段三潤飾)</label>
+        <div style="flex: 1; min-width: 195px;">
+          <label>2. Gemini API Key (選填，僅在選用 Gemini 潤飾時需要)</label>
           <input type="password" id="geminiKeyInput" placeholder="貼上 AIzaSy... 開頭的金鑰" />
         </div>
-        <div style="width: 100%; max-width: 205px;">
-          <label>階段三 AI 潤飾引擎</label>
-          <select id="polishEngineSelect">
-            <option value="groq_first">Groq 自動偵測模型 (推薦)</option>
-            <option value="gemini_first">Gemini 優先 (超額轉 Groq)</option>
+        <div style="width: 100%; max-width: 225px;">
+          <label>Stage 1 Whisper 模型策略</label>
+          <select id="whisperModeSelect">
+            <option value="dual" selected>雙模型輪替 (v3+turbo · 200次/日)</option>
+            <option value="v3">僅 whisper-large-v3 (最高精準度)</option>
+            <option value="turbo">僅 whisper-large-v3-turbo (極速)</option>
           </select>
         </div>
       </div>
 
       <div class="grid-3">
         <div>
-          <label>VAD 最短成句秒數 (防過碎 429)</label>
-          <input type="number" id="minSpeechInput" value="5.0" step="0.5" min="2.0" max="10.0" />
+          <label>VAD 最短成句秒數 (防 RPD 提早耗盡)</label>
+          <input type="number" id="minSpeechInput" value="5.5" step="0.5" min="2.0" max="14.0" />
         </div>
         <div>
           <label>VAD 停頓切分秒數 (秒)</label>
-          <input type="number" id="pauseSecInput" value="0.55" step="0.05" min="0.25" max="1.5" />
+          <input type="number" id="pauseSecInput" value="0.50" step="0.05" min="0.25" max="1.5" />
         </div>
         <div>
           <label>單句最長強制切分 (秒)</label>
-          <input type="number" id="maxSpeechInput" value="12.0" step="0.5" min="6.0" max="20.0" />
+          <input type="number" id="maxSpeechInput" value="13.5" step="0.5" min="6.0" max="22.0" />
         </div>
         <div>
-          <label>Google 初翻週期 (秒)</label>
-          <input type="number" id="zhIntervalInput" value="9.0" step="1.0" min="4.0" max="30.0" />
+          <label>Stage 2 預覽與送稿週期 (秒)</label>
+          <input type="number" id="zhIntervalInput" value="8.0" step="1.0" min="4.0" max="30.0" />
         </div>
         <div>
-          <label>AI 潤飾門檻 (累積幾次初翻)</label>
+          <label>Stage 3 AI 潤飾門檻 (累積幾輪)</label>
           <input type="number" id="polishBatchInput" value="2" step="1" min="1" max="5" />
         </div>
         <div>
           <label>目前直播交談人數</label>
           <select id="speakerCountSelect">
-            <option value="1">1 人 (單人雜談/音聲)</option>
+            <option value="1">1 人 (單人雜談 / 生日音聲)</option>
             <option value="2">2 人 (雙人連動)</option>
             <option value="3" selected>3 人 (3SKM / 三人連動)</option>
             <option value="4">4 人 (四人連動)</option>
@@ -422,30 +455,37 @@
           </select>
         </div>
         <div>
-          <label>Groq 潤飾模型</label>
+          <label>Stage 3 AI 潤飾引擎</label>
+          <select id="polishEngineSelect">
+            <option value="groq_first" selected>Groq 跨模型輪詢 (推薦)</option>
+            <option value="gemini_first">Gemini 優先 (超額轉 Groq)</option>
+          </select>
+        </div>
+        <div>
+          <label>Groq 潤飾模型選擇</label>
           <select id="groqModelSelect">
-            <option value="auto" selected>自動偵測帳號可用模型</option>
+            <option value="auto" selected>自動輪詢帳號可用模型 (額度最大化)</option>
+            <option value="qwen/qwen3-32b">qwen/qwen3-32b</option>
+            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
             <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
-            <option value="gemma2-9b-it">gemma2-9b-it</option>
-            <option value="qwen-qwq-32b">qwen-qwq-32b</option>
           </select>
         </div>
         <div>
           <label>Gemini 模型名稱</label>
-          <input type="text" id="geminiModelInput" value="gemini-3.8-flash" />
+          <input type="text" id="geminiModelInput" value="gemini-2.5-flash" />
         </div>
       </div>
 
       <div class="row">
         <div style="flex: 1;">
-          <label>專屬術語表 / 成員名字與語氣特徵 (自動萃取專有名詞餵給 Whisper)</label>
+          <label>專屬術語與角色語癖表（Whisper 僅自動萃取右側正確日文專有名詞，絕不餵入誤聽字；整份完整提供給 Stage 3 AI 糾錯與分人）</label>
           <textarea id="glossaryInput">二次三次 / 2時3時 / 二時三時 -> にじさんじ (彩虹社)
 3SKM / スリーエスケーエム / 星コマ -> 3SKM
 ワンオフ / ONE OFF -> ワンオフ (3SKM 1st Live ONE OFF)
 バースデーボイス / ボイス -> バースデーボイス (生日音聲)
-北見 / 遊征 / きたみ / 来た目 -> 北見遊征 (咒術師，一人稱:俺，陽光語氣)
-魁星 / かいせい / カイセ / 改正 / 快晴 -> 魁星 (鍵師，一人稱:俺/僕，沉穩語氣)
-榊 / ネス / さかき / ネズ -> 榊ネス (執事，一人稱:私/僕，執事敬語)
+北見 / 遊征 / きたみ / 来た目 -> 北見遊征 (咒術師，一人稱:俺，陽光開朗語氣，偏中亮聲線)
+魁星 / かいせい / カイセ / 改正 / 快晴 -> 魁星 (鍵師，一人稱:俺/僕，沉穩隨興語氣，常帶關西腔尾音なんやけど，偏低沉聲線)
+榊 / ネス / さかき / ネズ -> 榊ネス (執事，一人稱:私/僕，禮貌執事敬語或吐槽語氣)
 呪術師 / 鍵師 / 鍵屋 / 執事 -> 呪術師 / 鍵師 / 執事 (3SKM 成員設定)
 ライバー / ドライバー -> ライバー (彩虹社主播 / Liver)
 同期 -> 同期 (同梯出道成員)
@@ -482,6 +522,7 @@
 鳩 -> 傳話鴿
 ガチ恋 -> 真愛粉 / 夢女
 おつかれ / おつ -> 辛苦了 (下播挨拶)</textarea>
+          <div class="prompt-preview" id="whisperPromptPreview">Whisper 潔淨日文提示預覽：計算中...</div>
         </div>
       </div>
 
@@ -498,8 +539,11 @@
     if (box) box.innerText = '系統異常 (Line ' + line + '): ' + msg;
   };
 
+  // ==================== DOM 參照 ====================
+  const liveTopicInput = document.getElementById('liveTopicInput');
   const groqKeyInput = document.getElementById('groqKeyInput');
   const geminiKeyInput = document.getElementById('geminiKeyInput');
+  const whisperModeSelect = document.getElementById('whisperModeSelect');
   const polishEngineSelect = document.getElementById('polishEngineSelect');
   const minSpeechInput = document.getElementById('minSpeechInput');
   const pauseSecInput = document.getElementById('pauseSecInput');
@@ -510,6 +554,7 @@
   const groqModelSelect = document.getElementById('groqModelSelect');
   const geminiModelInput = document.getElementById('geminiModelInput');
   const glossaryInput = document.getElementById('glossaryInput');
+  const whisperPromptPreview = document.getElementById('whisperPromptPreview');
 
   const fontScaleSlider = document.getElementById('fontScaleSlider');
   const fontScaleVal = document.getElementById('fontScaleVal');
@@ -531,8 +576,9 @@
   const volBar = document.getElementById('volBar');
   const volVal = document.getElementById('volVal');
   const vadStateLabel = document.getElementById('vadStateLabel');
-  const panInfo = document.getElementById('panInfo');
+  const acousticInfo = document.getElementById('acousticInfo');
   const badgeJa = document.getElementById('badgeJa');
+  const badgeModel = document.getElementById('badgeModel');
   const badgeQueue = document.getElementById('badgeQueue');
   const badgeGt = document.getElementById('badgeGt');
   const badgeAi = document.getElementById('badgeAi');
@@ -545,9 +591,12 @@
   const subtitleBox = document.getElementById('subtitle-box');
   const subtitleWrapper = document.getElementById('subtitle-wrapper');
 
+  // ==================== 執行狀態變數 ====================
   let mediaStream = null;
   let audioContext = null;
   let processorNode = null;
+  let vadAnalyser = null;
+  let vadTimeBuf = null;
   let isRunning = false;
   let isPaused = false;
   let micStarting = false;
@@ -558,20 +607,23 @@
   let gtCountdownTimer = null;
   let gtRemainingSec = 0;
 
-  let jaBufferForGt = [];
+  let jaBufferForStage2 = []; // [{ text, acousticTag }]
   let gtPreviewHistory = [];
-  let draftBufferForAi = [];
-  let recentPolishedContext = [];
+  let batchBufferForAi = [];  // [{ jaWithCues, jaClean, gtPreview }]
+  let recentPairedContext = []; // [{ ja, zh }] 中日成對脈絡
+  let pendingIncompleteJa = ''; // 日文 SOV 未完句跨輪縫合緩衝
+  let aiPolishChain = Promise.resolve(); // 確保 Stage 3 嚴格依時間順序執行
   let fullTranscriptLog = [];
-  let availableGroqChatModels = [];
-  let groqKeyIndex = 0;
-  let currentSpeakerIdx = 1;
 
-  // ==================== 連續 PCM 錄音與 VAD 緩衝變數 ====================
+  let availableGroqChatModels = [];
+  let groqChatModelCursor = 0;
+  let groqChatKeyCursor = 0;
+
+  // ==================== 連續 PCM + 旁路人聲 VAD 緩衝變數 ====================
   const TARGET_SR = 16000;
   const OVERLAP_SAMPLES = Math.floor(TARGET_SR * 0.40);
   const PREROLL_SAMPLES = Math.floor(TARGET_SR * 0.30);
-  const MAX_MERGED_SAMPLES = TARGET_SR * 22; // 佇列背壓合併上限 22 秒
+  const MAX_MERGED_SAMPLES = TARGET_SR * 22;
 
   let resampleOffset = 0;
   let preRollBuffer = new Float32Array(0);
@@ -585,27 +637,35 @@
   let currentPanSum = 0;
   let currentPanCount = 0;
 
-  // 底噪自動校準變數
   let isCalibratingNoise = false;
   let noiseSamples = [];
 
-  // ==================== 429 全域冷卻閘門與背壓合併佇列 ====================
+  // ==================== 雙模型多 Key 獨立槽位與背壓合併佇列 ====================
   let seqCounter = 0;
   let nextExpectedSeq = 1;
   let uploadQueue = [];
   let activeWorkers = 0;
-  let globalCooldownUntil = 0;
-  let lastDispatchAt = 0;
   let pumpTimer = null;
   let cooldownTicker = null;
+  let slotCursor = 0;
+  let lastGlobalDispatchAt = 0;
+  const slotStateMap = new Map(); // key: `${keyIdx}:${modelId}` -> { lastUsedAt, cooldownUntil, exhausted }
   const completedSeqMap = new Map();
   let lastConfirmedJaTail = '';
+
+  function escapeHtml(str) {
+    return (str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
   function logDiag(msg, isError = false) {
     diagBox.innerText = msg;
     diagBox.style.borderLeftColor = isError ? 'var(--danger)' : 'var(--accent-ja)';
   }
 
+  // ==================== 主題與滑桿設定 ====================
   function applyTheme(themeName) {
     document.documentElement.setAttribute('data-theme', themeName);
     if (pipWindowRef && pipWindowRef.document) {
@@ -625,7 +685,7 @@
   function applyFontScale(scale) {
     document.documentElement.style.setProperty('--font-scale', scale);
     if (pipWindowRef && pipWindowRef.document) {
-      pipWindowRef.document.documentElement.setProperty('--font-scale', scale);
+      pipWindowRef.document.documentElement.style.setProperty('--font-scale', scale);
     }
     fontScaleVal.innerText = Math.round(scale * 100) + '%';
     localStorage.setItem('yt_pipe_font_scale_v7', scale);
@@ -633,27 +693,30 @@
 
   function updateVadMarker(val) {
     vadThresholdVal.innerText = parseFloat(val).toFixed(3);
-    const pct = Math.min(95, Math.round((parseFloat(val) / 0.060) * 100));
+    const pct = Math.min(95, Math.round((parseFloat(val) / 0.055) * 100));
     vadMarker.style.left = pct + '%';
-    localStorage.setItem('yt_pipe_vad_v72', val);
+    localStorage.setItem('yt_pipe_vad_v8', val);
   }
 
   fontScaleSlider.addEventListener('input', (e) => applyFontScale(e.target.value));
   vadThresholdSlider.addEventListener('input', (e) => updateVadMarker(e.target.value));
 
+  // 載入儲存設定（延續原本 API Key，新增 v8 專屬預設值）
   const savedFields = [
+    ['liveTopicInput', 'yt_pipe_topic_v8'],
     ['groqKeyInput', 'yt_pipe_groq_key'],
     ['geminiKeyInput', 'yt_pipe_gemini_key'],
-    ['polishEngineSelect', 'yt_pipe_polish_engine'],
-    ['minSpeechInput', 'yt_pipe_min_speech_v72'],
-    ['pauseSecInput', 'yt_pipe_pause_sec_v72'],
-    ['maxSpeechInput', 'yt_pipe_max_speech_v72'],
-    ['zhIntervalInput', 'yt_pipe_zh_sec'],
+    ['whisperModeSelect', 'yt_pipe_whisper_mode_v8'],
+    ['polishEngineSelect', 'yt_pipe_polish_engine_v8'],
+    ['minSpeechInput', 'yt_pipe_min_speech_v8'],
+    ['pauseSecInput', 'yt_pipe_pause_sec_v8'],
+    ['maxSpeechInput', 'yt_pipe_max_speech_v8'],
+    ['zhIntervalInput', 'yt_pipe_zh_sec_v8'],
     ['polishBatchInput', 'yt_pipe_polish_batch'],
     ['speakerCountSelect', 'yt_pipe_speakers'],
-    ['groqModelSelect', 'yt_pipe_groq_model'],
-    ['geminiModelInput', 'yt_pipe_gemini_model'],
-    ['glossaryInput', 'yt_pipe_glossary_v7']
+    ['groqModelSelect', 'yt_pipe_groq_model_v8'],
+    ['geminiModelInput', 'yt_pipe_gemini_model_v8'],
+    ['glossaryInput', 'yt_pipe_glossary_v8']
   ];
   savedFields.forEach(([id, key]) => {
     const val = localStorage.getItem(key);
@@ -665,36 +728,92 @@
   fontScaleSlider.value = initScale;
   applyFontScale(initScale);
 
-  const initVad = localStorage.getItem('yt_pipe_vad_v72') || '0.015';
+  const initVad = localStorage.getItem('yt_pipe_vad_v8') || '0.012';
   vadThresholdSlider.value = initVad;
   updateVadMarker(initVad);
 
   function saveSettings() {
+    localStorage.setItem('yt_pipe_topic_v8', liveTopicInput.value.trim());
     localStorage.setItem('yt_pipe_groq_key', groqKeyInput.value.trim());
     localStorage.setItem('yt_pipe_gemini_key', geminiKeyInput.value.trim());
-    localStorage.setItem('yt_pipe_polish_engine', polishEngineSelect.value);
-    localStorage.setItem('yt_pipe_min_speech_v72', minSpeechInput.value);
-    localStorage.setItem('yt_pipe_pause_sec_v72', pauseSecInput.value);
-    localStorage.setItem('yt_pipe_max_speech_v72', maxSpeechInput.value);
-    localStorage.setItem('yt_pipe_zh_sec', zhIntervalInput.value);
+    localStorage.setItem('yt_pipe_whisper_mode_v8', whisperModeSelect.value);
+    localStorage.setItem('yt_pipe_polish_engine_v8', polishEngineSelect.value);
+    localStorage.setItem('yt_pipe_min_speech_v8', minSpeechInput.value);
+    localStorage.setItem('yt_pipe_pause_sec_v8', pauseSecInput.value);
+    localStorage.setItem('yt_pipe_max_speech_v8', maxSpeechInput.value);
+    localStorage.setItem('yt_pipe_zh_sec_v8', zhIntervalInput.value);
     localStorage.setItem('yt_pipe_polish_batch', polishBatchInput.value);
     localStorage.setItem('yt_pipe_speakers', speakerCountSelect.value);
-    localStorage.setItem('yt_pipe_groq_model', groqModelSelect.value);
-    localStorage.setItem('yt_pipe_gemini_model', geminiModelInput.value.trim());
-    localStorage.setItem('yt_pipe_glossary_v7', glossaryInput.value);
+    localStorage.setItem('yt_pipe_groq_model_v8', groqModelSelect.value);
+    localStorage.setItem('yt_pipe_gemini_model_v8', geminiModelInput.value.trim());
+    localStorage.setItem('yt_pipe_glossary_v8', glossaryInput.value);
+    refreshWhisperPromptPreview();
   }
+
+  liveTopicInput.addEventListener('change', () => localStorage.setItem('yt_pipe_topic_v8', liveTopicInput.value.trim()));
+  glossaryInput.addEventListener('input', refreshWhisperPromptPreview);
 
   function getGroqKeys() {
     return groqKeyInput.value.split(',').map(k => k.trim()).filter(Boolean);
   }
 
-  function getNextGroqKey() {
-    const keys = getGroqKeys();
-    if (keys.length === 0) return '';
-    const key = keys[groqKeyIndex % keys.length];
-    groqKeyIndex++;
-    return key;
+  function getActiveWhisperModels() {
+    const mode = whisperModeSelect.value;
+    if (mode === 'v3') return ['whisper-large-v3'];
+    if (mode === 'turbo') return ['whisper-large-v3-turbo'];
+    return ['whisper-large-v3', 'whisper-large-v3-turbo'];
   }
+
+  // ==================== 去毒化 Whisper Prompt 建構器（只取正確日文＋自然句） ====================
+  function extractCleanJapaneseKeywords() {
+    const lines = glossaryInput.value.split('\n');
+    const keywords = new Set();
+    const kanaRegex = /[\u3040-\u30FF]/;
+    const asciiProperRegex = /^[A-Za-z0-9][A-Za-z0-9\s\-_]{1,14}$/;
+    const jpEntityHintRegex = /(一人稱|彩虹社|3SKM|Live|音聲|成員|線下祭|主播|Liver)/i;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const arrowParts = trimmed.split(/->|→/);
+      if (arrowParts.length < 2) continue;
+
+      const rightRaw = arrowParts[1].trim();
+      // 去除括號內的中文說明，保留純日文專有名詞
+      const rightClean = rightRaw.replace(/[\(（][^\)）]*[\)）]/g, '').trim();
+      if (!rightClean) continue;
+
+      const isJapaneseOrProper =
+        kanaRegex.test(rightClean) ||
+        asciiProperRegex.test(rightClean) ||
+        jpEntityHintRegex.test(rightRaw);
+
+      if (!isJapaneseOrProper) continue;
+
+      for (const token of rightClean.split(/[\/、,]/)) {
+        const clean = token.trim();
+        // 排除 SC 等過短通用詞與純中文譯詞
+        if (clean.length >= 2 && clean.length <= 16 && !/^(SC|斗內|直播台|指娃)$/.test(clean)) {
+          keywords.add(clean);
+        }
+      }
+    }
+    return Array.from(keywords).slice(0, 14);
+  }
+
+  function buildCleanWhisperPrompt() {
+    const kws = extractCleanJapaneseKeywords();
+    let base = kws.length > 0 ? `${kws.join('、')}についての配信です。` : '日本語のライブ配信です。';
+    if (lastConfirmedJaTail) {
+      base += lastConfirmedJaTail;
+    }
+    return base.slice(0, 155);
+  }
+
+  function refreshWhisperPromptPreview() {
+    whisperPromptPreview.innerText = 'Whisper 潔淨日文提示預覽：' + buildCleanWhisperPrompt();
+  }
+  refreshWhisperPromptPreview();
 
   function fetchAvailableGroqModelsInBackground() {
     const groqKey = getGroqKeys()[0];
@@ -705,8 +824,10 @@
     .then(r => r.ok ? r.json() : null)
     .then(data => {
       if (!data || !data.data) return;
-      const allIds = data.data.map(m => m.id).filter(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts'));
-      const preferredOrder = ['qwen', 'llama-4', 'llama-3.3', 'llama-3.1', 'gemma2', 'llama3', 'mixtral'];
+      const allIds = data.data
+        .map(m => m.id)
+        .filter(id => !/(whisper|guard|tts|safeguard|orpheus|playai)/i.test(id));
+      const preferredOrder = ['qwen', 'llama-3.3', 'gpt-oss-120b', 'llama-4', 'llama-3.1', 'gpt-oss-20b', 'gemma2'];
       allIds.sort((a, b) => {
         const idxA = preferredOrder.findIndex(p => a.toLowerCase().includes(p));
         const idxB = preferredOrder.findIndex(p => b.toLowerCase().includes(p));
@@ -717,6 +838,7 @@
     .catch(() => {});
   }
 
+  // ==================== 音訊啟動（0 延遲直通 User Gesture） ====================
   function handleStartMic(e) {
     if (e && e.cancelable) e.preventDefault();
     if (isRunning || micStarting) return;
@@ -786,14 +908,14 @@
     });
   }
 
-  // 一鍵校準 1.5 秒背景底噪
+  // 一鍵校準 1.5 秒人聲頻段背景底噪
   function calibrateAmbientNoise() {
     if (!isRunning || isCalibratingNoise) return;
     isCalibratingNoise = true;
     noiseSamples = [];
     calibrateBtn.disabled = true;
     calibrateBtn.innerText = '偵測底噪中...';
-    logDiag('正在取樣 1.5 秒環境/BGM 底噪（請讓直播維持平常背景音）...');
+    logDiag('正在取樣 1.5 秒人聲頻段（280~3kHz）背景底噪...');
 
     setTimeout(() => {
       isCalibratingNoise = false;
@@ -801,16 +923,16 @@
       calibrateBtn.innerText = '校準背景底噪';
       if (noiseSamples.length > 0) {
         noiseSamples.sort((a, b) => a - b);
-        // 取 75 百分位數並乘上 1.35 倍作為人聲門檻
         const p75 = noiseSamples[Math.floor(noiseSamples.length * 0.75)];
-        const suggested = Math.min(0.055, Math.max(0.006, +(p75 * 1.35).toFixed(3)));
+        const suggested = Math.min(0.050, Math.max(0.005, +(p75 * 1.40).toFixed(3)));
         vadThresholdSlider.value = suggested;
         updateVadMarker(suggested);
-        logDiag(`底噪校準完成！建議 VAD 門檻已自動設為 ${suggested.toFixed(3)}（高於目前背景音）。`);
+        logDiag(`底噪校準完成！人聲頻段 VAD 門檻已自動設為 ${suggested.toFixed(3)}。`);
       }
     }, 1500);
   }
 
+  // ==================== 連續 PCM 管線 + 旁路人聲帶通濾波 VAD ====================
   async function startContinuousPcmPipeline(stream, sourceLabel) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     audioContext = new AudioCtx();
@@ -825,6 +947,32 @@
     const source = audioContext.createMediaStreamSource(stream);
     const srcSampleRate = audioContext.sampleRate;
 
+    // 旁路 1：280Hz ~ 3000Hz 人聲帶通濾波，專供 VAD 精準避開 BGM 鼓點與高頻音效
+    const hpFilter = audioContext.createBiquadFilter();
+    hpFilter.type = 'highpass';
+    hpFilter.frequency.value = 280;
+    hpFilter.Q.value = 0.7;
+
+    const lpFilter = audioContext.createBiquadFilter();
+    lpFilter.type = 'lowpass';
+    lpFilter.frequency.value = 3000;
+    lpFilter.Q.value = 0.7;
+
+    vadAnalyser = audioContext.createAnalyser();
+    vadAnalyser.fftSize = 1024;
+    vadTimeBuf = new Float32Array(vadAnalyser.fftSize);
+
+    // 接上靜音 GainNode 到 destination，確保所有瀏覽器皆持續驅動帶通濾波管線且零回音
+    const silentGain = audioContext.createGain();
+    silentGain.gain.value = 0;
+
+    source.connect(hpFilter);
+    hpFilter.connect(lpFilter);
+    lpFilter.connect(vadAnalyser);
+    vadAnalyser.connect(silentGain);
+    silentGain.connect(audioContext.destination);
+
+    // 重置所有緩衝與槽位狀態
     resampleOffset = 0;
     preRollBuffer = new Float32Array(0);
     activeSpeechChunks = [];
@@ -841,35 +989,60 @@
     nextExpectedSeq = 1;
     uploadQueue = [];
     activeWorkers = 0;
-    globalCooldownUntil = 0;
-    lastDispatchAt = 0;
+    slotCursor = 0;
+    lastGlobalDispatchAt = 0;
+    slotStateMap.clear();
     completedSeqMap.clear();
     lastConfirmedJaTail = '';
-    jaBufferForGt = [];
-    draftBufferForAi = [];
+    jaBufferForStage2 = [];
+    batchBufferForAi = [];
+    recentPairedContext = [];
+    pendingIncompleteJa = '';
+    aiPolishChain = Promise.resolve();
 
+    // 旁路 2：原始無損音訊進入 AudioWorklet（1024 取樣批次傳輸，低 CPU 耗用）
     let workletLoaded = false;
     if (audioContext.audioWorklet && window.Blob) {
       try {
         const workletCode = `
-          class PcmCaptureProcessor extends AudioWorkletProcessor {
+          class PcmBatchProcessor extends AudioWorkletProcessor {
+            constructor() {
+              super();
+              this.bufL = new Float32Array(1024);
+              this.bufR = new Float32Array(1024);
+              this.idx = 0;
+              this.hasRight = false;
+            }
             process(inputs) {
               const input = inputs[0];
               if (input && input.length > 0 && input[0].length > 0) {
-                const left = new Float32Array(input[0]);
-                const right = input.length > 1 ? new Float32Array(input[1]) : null;
-                this.port.postMessage({ left, right }, right ? [left.buffer, right.buffer] : [left.buffer]);
+                const inL = input[0];
+                const inR = input.length > 1 ? input[1] : null;
+                if (inR) this.hasRight = true;
+                for (let i = 0; i < inL.length; i++) {
+                  this.bufL[this.idx] = inL[i];
+                  this.bufR[this.idx] = inR ? inR[i] : inL[i];
+                  this.idx++;
+                  if (this.idx >= 1024) {
+                    const left = this.bufL;
+                    const right = this.hasRight ? this.bufR : null;
+                    this.bufL = new Float32Array(1024);
+                    this.bufR = new Float32Array(1024);
+                    this.idx = 0;
+                    this.port.postMessage({ left, right }, right ? [left.buffer, right.buffer] : [left.buffer]);
+                  }
+                }
               }
               return true;
             }
           }
-          registerProcessor('pcm-capture-processor', PcmCaptureProcessor);
+          registerProcessor('pcm-batch-processor', PcmBatchProcessor);
         `;
         const blobUrl = URL.createObjectURL(new Blob([workletCode], { type: 'application/javascript' }));
         await audioContext.audioWorklet.addModule(blobUrl);
         URL.revokeObjectURL(blobUrl);
 
-        processorNode = new AudioWorkletNode(audioContext, 'pcm-capture-processor', {
+        processorNode = new AudioWorkletNode(audioContext, 'pcm-batch-processor', {
           numberOfInputs: 1,
           numberOfOutputs: 0,
           channelCount: 2
@@ -892,7 +1065,7 @@
         processAudioFrame(left, right, srcSampleRate);
       };
       source.connect(spNode);
-      spNode.connect(audioContext.destination);
+      spNode.connect(silentGain);
       processorNode = spNode;
     }
 
@@ -906,21 +1079,23 @@
     stopBtn.disabled = false;
 
     jaPrevText.innerText = '';
-    jaText.innerText = `[${sourceLabel}] 連續 PCM 監聽中，偵測到人聲停頓即自動切句...`;
+    jaText.innerText = `[${sourceLabel}] 人聲頻段 VAD 監聽中，偵測到人聲停頓即自動切句...`;
     zhPolishScroll.innerHTML = '';
 
     const keyCount = getGroqKeys().length;
-    logDiag(`運行中 (${sourceLabel} · 已載入 ${keyCount} 組 Groq Key · 若背景音樂較大可點「校準背景底噪」)`);
+    const modelCount = getActiveWhisperModels().length;
+    const totalDailyCap = keyCount * modelCount * 100;
+    logDiag(`運行中 (${sourceLabel} · ${keyCount} 組 Key × ${modelCount} 模型 = 每日約 ${totalDailyCap} 次聽寫額度 · 人聲帶通 VAD 已啟動)`);
     badgeJa.className = 'badge active';
     badgeJa.innerText = '1. 日文: VAD 監聽中';
+    badgeModel.innerText = `Whisper 槽位: ${getActiveWhisperModels().map(m => m.replace('whisper-large-', '')).join(' + ')}`;
 
-    // 啟動每秒冷卻倒數更新器
     cooldownTicker = setInterval(() => {
-      if (isRunning && globalCooldownUntil > Date.now()) updateQueueBadge();
+      if (isRunning) updateQueueBadge();
     }, 500);
 
     stream.getAudioTracks()[0].onended = () => stopPipeline();
-    startStage2GtLoop();
+    startStage2Loop();
   }
 
   function downsampleStream(monoFloat32, srcRate, dstRate) {
@@ -955,6 +1130,49 @@
     return result;
   }
 
+  // ==================== 輕量級音高 (F0) 估算：提供多人連動客觀聲線提示 ====================
+  function estimateVocalPitchHz(pcm16k) {
+    if (!pcm16k || pcm16k.length < 2048) return 0;
+    const winSize = 1024;
+    const minLag = Math.floor(TARGET_SR / 360); // 最高 360Hz
+    const maxLag = Math.floor(TARGET_SR / 80);  // 最低 80Hz
+    const pitches = [];
+    const step = Math.max(winSize, Math.floor((pcm16k.length - winSize) / 5));
+
+    for (let start = 0; start + winSize <= pcm16k.length && pitches.length < 5; start += step) {
+      let energy = 0;
+      for (let i = 0; i < winSize; i++) energy += pcm16k[start + i] * pcm16k[start + i];
+      if (Math.sqrt(energy / winSize) < 0.012) continue;
+
+      let bestLag = 0;
+      let bestCorr = 0;
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        let sum = 0;
+        let normA = 0;
+        let normB = 0;
+        for (let i = 0; i < winSize - lag; i += 2) {
+          const a = pcm16k[start + i];
+          const b = pcm16k[start + i + lag];
+          sum += a * b;
+          normA += a * a;
+          normB += b * b;
+        }
+        const denom = Math.sqrt(normA * normB);
+        const corr = denom > 0 ? sum / denom : 0;
+        if (corr > bestCorr) {
+          bestCorr = corr;
+          bestLag = lag;
+        }
+      }
+      if (bestCorr > 0.52 && bestLag > 0) {
+        pitches.push(TARGET_SR / bestLag);
+      }
+    }
+    if (pitches.length === 0) return 0;
+    pitches.sort((a, b) => a - b);
+    return Math.round(pitches[Math.floor(pitches.length / 2)]);
+  }
+
   function processAudioFrame(left, right, srcSampleRate) {
     const len = left.length;
     const mono = new Float32Array(len);
@@ -978,27 +1196,34 @@
 
     const rmsL = Math.sqrt(sumL / len);
     const rmsR = Math.sqrt(sumR / len);
-    const rms = (rmsL + rmsR) * 0.5;
+    const rawRms = (rmsL + rmsR) * 0.5;
 
-    if (isCalibratingNoise) {
-      noiseSamples.push(rms);
+    // 從 280~3000Hz 人聲帶通濾波旁路取得純人聲能量
+    let vocalRms = rawRms;
+    if (vadAnalyser && vadTimeBuf) {
+      vadAnalyser.getFloatTimeDomainData(vadTimeBuf);
+      let vSum = 0;
+      for (let i = 0; i < vadTimeBuf.length; i++) vSum += vadTimeBuf[i] * vadTimeBuf[i];
+      vocalRms = Math.sqrt(vSum / vadTimeBuf.length);
     }
 
-    const pct = Math.min(100, Math.round((rms / 0.060) * 100));
-    volBar.style.width = pct + '%';
-    volVal.innerText = rms.toFixed(3);
+    if (isCalibratingNoise) noiseSamples.push(vocalRms);
 
-    const threshold = parseFloat(vadThresholdSlider.value) || 0.015;
-    const minSpeechSamples = Math.floor((parseFloat(minSpeechInput.value) || 5.0) * TARGET_SR);
-    const pauseLimitSamples = Math.floor((parseFloat(pauseSecInput.value) || 0.55) * TARGET_SR);
-    const maxSpeechSamples = Math.floor((parseFloat(maxSpeechInput.value) || 12.0) * TARGET_SR);
+    const pct = Math.min(100, Math.round((vocalRms / 0.055) * 100));
+    volBar.style.width = pct + '%';
+    volVal.innerText = vocalRms.toFixed(3);
+
+    const threshold = parseFloat(vadThresholdSlider.value) || 0.012;
+    const minSpeechSamples = Math.floor((parseFloat(minSpeechInput.value) || 5.5) * TARGET_SR);
+    const pauseLimitSamples = Math.floor((parseFloat(pauseSecInput.value) || 0.50) * TARGET_SR);
+    const maxSpeechSamples = Math.floor((parseFloat(maxSpeechInput.value) || 13.5) * TARGET_SR);
 
     const pcm16k = downsampleStream(mono, srcSampleRate, TARGET_SR);
     if (pcm16k.length === 0) return;
 
-    if (rms >= threshold) {
+    if (vocalRms >= threshold) {
       volBar.classList.add('speaking');
-      vadStateLabel.innerText = '[收音成句中]';
+      vadStateLabel.innerText = '[人聲成句中]';
       vadStateLabel.style.color = 'var(--btn-mic)';
 
       const panRatio = (rmsR - rmsL) / (rmsR + rmsL + 0.0001);
@@ -1025,7 +1250,7 @@
 
       activeSpeechChunks.push(pcm16k);
       activeSpeechSamples += pcm16k.length;
-      activeRmsHistory.push({ sampleEnd: activeSpeechSamples, rms });
+      activeRmsHistory.push({ sampleEnd: activeSpeechSamples, rms: vocalRms });
 
       if (activeSpeechSamples >= maxSpeechSamples) {
         finalizeAndEnqueueChunk(true);
@@ -1045,12 +1270,13 @@
         activeSpeechChunks.push(pcm16k);
         activeSpeechSamples += pcm16k.length;
         silenceSamples += pcm16k.length;
-        activeRmsHistory.push({ sampleEnd: activeSpeechSamples, rms });
+        activeRmsHistory.push({ sampleEnd: activeSpeechSamples, rms: vocalRms });
 
         if (silenceSamples >= pauseLimitSamples) {
           if (activeSpeechSamples >= minSpeechSamples) {
             finalizeAndEnqueueChunk(false);
           } else {
+            // 過短雜音直接捨棄，省下珍貴 RPD
             isSpeaking = false;
             silenceSamples = 0;
             activeSpeechChunks = [];
@@ -1066,7 +1292,7 @@
     let fullPcm = concatFloat32Arrays(activeSpeechChunks, activeSpeechSamples);
 
     if (isMaxTimeoutCut && activeRmsHistory.length > 6) {
-      const searchStart = Math.max(0, fullPcm.length - Math.floor(TARGET_SR * 0.9));
+      const searchStart = Math.max(0, fullPcm.length - Math.floor(TARGET_SR * 1.0));
       let bestCut = fullPcm.length;
       let minRms = Infinity;
       for (const h of activeRmsHistory) {
@@ -1093,11 +1319,27 @@
       overlapSavedAt = Date.now();
     }
 
+    // 計算客觀聲學線索（左右聲道 ＋ 基頻音域）
     const avgPan = currentPanCount > 0 ? (currentPanSum / currentPanCount) : 0;
-    let panTag = '中';
-    if (avgPan < -0.16) { panTag = '左'; panInfo.innerText = '[聲道: 偏左]'; }
-    else if (avgPan > 0.16) { panTag = '右'; panInfo.innerText = '[聲道: 偏右]'; }
-    else { panInfo.innerText = '[聲道: 置中]'; }
+    let panLabel = '中';
+    if (avgPan < -0.15) panLabel = '左';
+    else if (avgPan > 0.15) panLabel = '右';
+
+    let acousticTag = '';
+    const speakerCount = parseInt(speakerCountSelect.value) || 1;
+    if (speakerCount > 1) {
+      const f0 = estimateVocalPitchHz(fullPcm);
+      let pitchLabel = '';
+      if (f0 > 0) {
+        if (f0 < 135) pitchLabel = `低沉${f0}Hz`;
+        else if (f0 <= 195) pitchLabel = `中音${f0}Hz`;
+        else pitchLabel = `偏高${f0}Hz`;
+      }
+      acousticTag = pitchLabel ? `${pitchLabel}·${panLabel}` : `聲道:${panLabel}`;
+      acousticInfo.innerText = `[聲學: ${acousticTag}]`;
+    } else {
+      acousticInfo.innerText = `[聲道: ${panLabel}]`;
+    }
 
     isSpeaking = false;
     silenceSamples = 0;
@@ -1108,13 +1350,13 @@
     currentPanCount = 0;
 
     const seq = ++seqCounter;
-    uploadQueue.push({ seqStart: seq, seqEnd: seq, pcm: fullPcm, panTag, retries: 0 });
+    uploadQueue.push({ seqStart: seq, seqEnd: seq, pcm: fullPcm, acousticTag, retries: 0 });
     mergeQueuedChunksIfNeeded();
     updateQueueBadge();
     pumpUploadQueue();
   }
 
-  // ==================== 背壓自動合併：冷卻或排隊時把多段合併成 1 個 WAV ====================
+  // ==================== 背壓合併與雙模型多 Key 獨立槽位調度 ====================
   function mergeQueuedChunksIfNeeded() {
     while (uploadQueue.length >= 2) {
       const first = uploadQueue[0];
@@ -1125,7 +1367,7 @@
           seqStart: first.seqStart,
           seqEnd: second.seqEnd,
           pcm: mergedPcm,
-          panTag: first.panTag,
+          acousticTag: first.acousticTag || second.acousticTag,
           retries: Math.max(first.retries, second.retries)
         });
       } else {
@@ -1134,27 +1376,81 @@
     }
   }
 
+  function getSlotState(keyIdx, modelId) {
+    const id = `${keyIdx}:${modelId}`;
+    if (!slotStateMap.has(id)) {
+      slotStateMap.set(id, { id, keyIdx, modelId, lastUsedAt: 0, cooldownUntil: 0, exhausted: false });
+    }
+    return slotStateMap.get(id);
+  }
+
+  function getAllConfiguredSlots() {
+    const keys = getGroqKeys();
+    const models = getActiveWhisperModels();
+    const slots = [];
+    // 交錯排列：先遍歷模型再遍歷 Key，確保單一帳號也能在 v3 與 turbo 間輪替
+    for (let m = 0; m < models.length; m++) {
+      for (let k = 0; k < keys.length; k++) {
+        slots.push({ key: keys[k], state: getSlotState(k, models[m]) });
+      }
+    }
+    return slots;
+  }
+
+  function selectNextReadySlot() {
+    const slots = getAllConfiguredSlots();
+    const alive = slots.filter(s => !s.state.exhausted);
+    if (alive.length === 0) return { allExhausted: true };
+
+    const now = Date.now();
+    // 單一免費模型安全間隔 6.1 秒（<10 RPM），雙模型合計可達 ~20 RPM
+    const PER_SLOT_MIN_GAP_MS = 6100;
+    let earliestReadyAt = Infinity;
+
+    for (let offset = 0; offset < alive.length; offset++) {
+      const idx = (slotCursor + offset) % alive.length;
+      const cand = alive[idx];
+      const readyAt = Math.max(cand.state.cooldownUntil, cand.state.lastUsedAt + PER_SLOT_MIN_GAP_MS);
+      if (readyAt <= now) {
+        slotCursor = (idx + 1) % alive.length;
+        return { slot: cand };
+      }
+      if (readyAt < earliestReadyAt) earliestReadyAt = readyAt;
+    }
+
+    return { waitUntil: earliestReadyAt };
+  }
+
   function parseGroqWaitMs(errMsg, retryCount) {
-    // 解析 Groq 錯誤訊息中的 "try again in 1m23.4s" 或 "try again in 14.5s"
     const m = errMsg.match(/try again in\s+(?:(\d+)m)?(\d+(?:\.\d+)?)s/i);
     if (m) {
       const mins = parseInt(m[1] || '0', 10);
       const secs = parseFloat(m[2] || '0');
-      return Math.ceil((mins * 60 + secs) * 1000) + 600;
+      return Math.ceil((mins * 60 + secs) * 1000) + 500;
     }
     return 4500 * (retryCount + 1);
   }
 
   function updateQueueBadge() {
     const waiting = uploadQueue.length + activeWorkers;
+    const slots = getAllConfiguredSlots();
+    const alive = slots.filter(s => !s.state.exhausted);
     const now = Date.now();
-    if (globalCooldownUntil > now) {
-      const rem = ((globalCooldownUntil - now) / 1000).toFixed(1);
+
+    if (slots.length > 0 && alive.length === 0) {
       badgeQueue.className = 'badge error';
-      badgeQueue.innerText = `429 冷卻等待 ${rem}s (待合送 ${waiting})`;
+      badgeQueue.innerText = `全數槽位今日額度已滿`;
+      return;
+    }
+
+    const activeCooldowns = alive.map(s => s.state.cooldownUntil).filter(t => t > now);
+    if (activeCooldowns.length === alive.length && activeCooldowns.length > 0) {
+      const rem = ((Math.min(...activeCooldowns) - now) / 1000).toFixed(1);
+      badgeQueue.className = 'badge error';
+      badgeQueue.innerText = `429 冷卻等待 ${rem}s (合併待送 ${waiting})`;
     } else {
       badgeQueue.className = waiting > 0 ? 'badge active' : 'badge';
-      badgeQueue.innerText = `佇列/節流: ${waiting} 段`;
+      badgeQueue.innerText = `佇列/併發: ${waiting} 段 (可用槽 ${alive.length}/${slots.length})`;
     }
   }
 
@@ -1168,91 +1464,129 @@
 
     mergeQueuedChunksIfNeeded();
     const now = Date.now();
+    const allSlots = getAllConfiguredSlots();
+    const maxConcurrency = Math.min(Math.max(1, allSlots.length), 2);
+    if (activeWorkers >= maxConcurrency) return;
 
-    if (now < globalCooldownUntil) {
-      updateQueueBadge();
-      schedulePump(globalCooldownUntil - now + 120);
+    // 防止雙槽同時瞬間連發
+    if (now - lastGlobalDispatchAt < 1100) {
+      schedulePump(1100 - (now - lastGlobalDispatchAt));
       return;
     }
 
-    const keyCount = Math.max(1, getGroqKeys().length);
-    const maxConcurrency = Math.min(keyCount, 2);
-    // 嚴格節流：單 Key 至少間隔 3.8 秒，將頻率壓在 15 RPM 以下
-    const minSpacingMs = Math.max(1200, Math.floor(3800 / keyCount));
-
-    if (activeWorkers >= maxConcurrency) return;
-
-    if (now - lastDispatchAt < minSpacingMs) {
-      schedulePump(minSpacingMs - (now - lastDispatchAt));
+    const pick = selectNextReadySlot();
+    if (pick.allExhausted) {
+      logDiag('所有已設定的 Groq Key 與 Whisper 模型今日額度皆已達上限，請新增不同帳號的 Groq Key。', true);
+      updateQueueBadge();
+      return;
+    }
+    if (pick.waitUntil) {
+      updateQueueBadge();
+      schedulePump(pick.waitUntil - now + 100);
       return;
     }
 
     const task = uploadQueue.shift();
-    lastDispatchAt = Date.now();
+    lastGlobalDispatchAt = now;
+    pick.slot.state.lastUsedAt = now;
     activeWorkers++;
     updateQueueBadge();
 
-    executeSttTaskWithRetry(task).finally(() => {
+    executeSttTaskWithRetry(task, pick.slot).finally(() => {
       activeWorkers--;
       updateQueueBadge();
       if (uploadQueue.length > 0) pumpUploadQueue();
     });
 
     if (uploadQueue.length > 0 && activeWorkers < maxConcurrency) {
-      schedulePump(minSpacingMs);
+      schedulePump(1200);
     }
   }
 
-  function buildDynamicWhisperPrompt() {
-    const lines = glossaryInput.value.split('\n');
-    const keywords = new Set();
-    const skipWords = new Set(['SC', '斗內', '初見', '直播台', '推', '彩虹社', '一人稱', '陽光語氣', '沉穩語氣', '執事敬語', '生日音聲']);
+  // ==================== 科學去幻覺過濾器 (verbose_json) ====================
+  function filterWhisperSegments(data) {
+    const hardHallucinations = [
+      'ご視聴ありがとうございました',
+      'チャンネル登録',
+      '高評価お願いします',
+      '字幕を作成しました',
+      'Thank you for watching',
+      'Thanks for watching',
+      '雑談コラボ'
+    ];
 
-    for (const line of lines) {
-      const parts = line.split(/->|→|\/|,|、|\(|（|\)|）/);
-      for (const p of parts) {
-        const clean = p.replace(/一人稱[:：].*/g, '').trim();
-        if (clean.length >= 2 && clean.length <= 16 && !skipWords.has(clean)) {
-          keywords.add(clean);
-        }
+    const kept = [];
+    if (Array.isArray(data.segments) && data.segments.length > 0) {
+      for (const seg of data.segments) {
+        const txt = (seg.text || '').trim();
+        if (!txt) continue;
+
+        const noSpeech = typeof seg.no_speech_prob === 'number' ? seg.no_speech_prob : 0;
+        const compRatio = typeof seg.compression_ratio === 'number' ? seg.compression_ratio : 1;
+        const avgLogprob = typeof seg.avg_logprob === 'number' ? seg.avg_logprob : 0;
+
+        // 過濾非人聲片段、重複鬼打牆片段、低信心雜訊
+        if (noSpeech > 0.65) continue;
+        if (compRatio > 2.4) continue;
+        if (avgLogprob < -1.15 && txt.length < 16) continue;
+        if (avgLogprob < -1.45) continue;
+        if (hardHallucinations.some(h => txt.includes(h)) && txt.length < 28) continue;
+
+        kept.push({ ...seg, text: txt });
       }
+      if (kept.length === 0) return { text: '', segments: [] };
+      return { text: kept.map(s => s.text).join(' ').trim(), segments: kept };
     }
 
-    const kwStr = Array.from(keywords).slice(0, 18).join('、');
-    const tailStr = lastConfirmedJaTail ? `。${lastConfirmedJaTail}` : '';
-    return `${kwStr}${tailStr}`.slice(0, 140);
+    const raw = (data.text || '').trim();
+    if (!raw || raw.length < 2 || (hardHallucinations.some(h => raw.includes(h)) && raw.length < 28)) {
+      return { text: '', segments: [] };
+    }
+    return { text: raw, segments: [] };
   }
 
-  async function executeSttTaskWithRetry(task) {
-    const maxRetries = 5;
-    const hallucinations = ['ご視聴ありがとうございました', 'ありがとうございました', 'チャンネル登録', '字幕', 'Thank you', '雑談コラボ'];
+  async function executeSttTaskWithRetry(task, initialSlot) {
+    const maxRetries = 6;
     const wavBlob = encodeWAV(task.pcm, TARGET_SR);
     const labelStr = task.seqStart === task.seqEnd ? `#${task.seqStart}` : `#${task.seqStart}~${task.seqEnd}合併`;
+    let currentSlot = initialSlot;
 
     while (task.retries <= maxRetries && isRunning) {
-      const now = Date.now();
-      if (now < globalCooldownUntil) {
-        updateQueueBadge();
-        await new Promise(r => setTimeout(r, globalCooldownUntil - now + 150));
+      if (!currentSlot) {
+        const pick = selectNextReadySlot();
+        if (pick.allExhausted) {
+          logDiag(`片段 ${labelStr} 無法送出：所有 Groq Key 與模型今日額度均已耗盡。`, true);
+          completedSeqMap.set(task.seqStart, { seqEnd: task.seqEnd, rawJa: '' });
+          flushOrderedResults();
+          return;
+        }
+        if (pick.waitUntil) {
+          updateQueueBadge();
+          await new Promise(r => setTimeout(r, Math.max(200, pick.waitUntil - Date.now() + 120)));
+          continue;
+        }
+        currentSlot = pick.slot;
+        currentSlot.state.lastUsedAt = Date.now();
       }
 
-      const groqKey = getNextGroqKey();
+      const shortModel = currentSlot.state.modelId.replace('whisper-large-', '');
       try {
         badgeJa.className = 'badge active';
-        badgeJa.innerText = `1. 日文: 辨識 ${labelStr}...`;
+        badgeJa.innerText = `1. 日文: 辨識 ${labelStr} (${shortModel})...`;
 
         const formData = new FormData();
         formData.append('file', wavBlob, `seg_${task.seqStart}.wav`);
-        formData.append('model', 'whisper-large-v3-turbo');
+        formData.append('model', currentSlot.state.modelId);
         formData.append('language', 'ja');
+        formData.append('temperature', '0');
         formData.append('response_format', 'verbose_json');
 
-        const dynPrompt = buildDynamicWhisperPrompt();
-        if (dynPrompt) formData.append('prompt', dynPrompt);
+        const cleanPrompt = buildCleanWhisperPrompt();
+        if (cleanPrompt) formData.append('prompt', cleanPrompt);
 
         const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${groqKey}` },
+          headers: { 'Authorization': `Bearer ${currentSlot.key}` },
           body: formData
         });
 
@@ -1261,47 +1595,42 @@
           const rawErrMsg = errData.error?.message || res.statusText || `HTTP ${res.status}`;
 
           if (res.status === 429 || res.status >= 500) {
-            // 若是每日上限 (RPD / ASD)，直接提示無法靠重試恢復
             if (/per day|RPD|ASD/i.test(rawErrMsg)) {
-              logDiag(`Groq 今日免費額度已達上限：${rawErrMsg}（請更換或新增另一組 Groq Key）`, true);
-              completedSeqMap.set(task.seqStart, { seqEnd: task.seqEnd, rawJa: '' });
-              flushOrderedResults();
-              return;
+              currentSlot.state.exhausted = true;
+              logDiag(`槽位 [Key#${currentSlot.state.keyIdx + 1} · ${shortModel}] 今日額度已滿，自動切換至其他可用模型/金鑰...`, true);
+              currentSlot = null;
+              updateQueueBadge();
+              continue; // 不消耗重試次數，立刻無縫改用備用模型
             }
 
             const waitMs = parseGroqWaitMs(rawErrMsg, task.retries);
-            globalCooldownUntil = Math.max(globalCooldownUntil, Date.now() + waitMs);
-            logDiag(`Groq 速率限制：需冷卻 ${(waitMs / 1000).toFixed(1)} 秒，新音訊已自動暫存合併，不會漏句。`, true);
-            throw new Error(`WAIT_${waitMs}`);
+            currentSlot.state.cooldownUntil = Math.max(currentSlot.state.cooldownUntil, Date.now() + waitMs);
+            logDiag(`[${shortModel}] 速率限制，冷卻 ${(waitMs / 1000).toFixed(1)}s，自動嘗試輪替或合併等待...`, true);
+            currentSlot = null;
+            task.retries++;
+            updateQueueBadge();
+            continue;
           }
           throw new Error(rawErrMsg);
         }
 
         const data = await res.json();
-        const rawJa = (data.text || '').trim();
+        const filtered = filterWhisperSegments(data);
 
-        if (!rawJa || rawJa.length < 2 || hallucinations.some(h => rawJa.includes(h))) {
-          completedSeqMap.set(task.seqStart, { seqEnd: task.seqEnd, rawJa: '' });
-        } else {
-          completedSeqMap.set(task.seqStart, {
-            seqEnd: task.seqEnd,
-            rawJa,
-            segments: data.segments,
-            panTag: task.panTag
-          });
-        }
+        completedSeqMap.set(task.seqStart, {
+          seqEnd: task.seqEnd,
+          rawJa: filtered.text,
+          segments: filtered.segments,
+          acousticTag: task.acousticTag
+        });
         flushOrderedResults();
         return;
 
       } catch (err) {
         task.retries++;
+        currentSlot = null;
         if (task.retries <= maxRetries && isRunning) {
-          let waitMs = 3000 * task.retries;
-          if (err.message.startsWith('WAIT_')) {
-            waitMs = parseInt(err.message.split('_')[1]) || waitMs;
-          }
-          updateQueueBadge();
-          await new Promise(r => setTimeout(r, waitMs));
+          await new Promise(r => setTimeout(r, 2000 * task.retries));
         } else {
           logDiag(`片段 ${labelStr} 超過重試上限已略過 (${err.message})`, true);
           completedSeqMap.set(task.seqStart, { seqEnd: task.seqEnd, rawJa: '' });
@@ -1312,6 +1641,29 @@
     }
   }
 
+  // ==================== 依序整理日文（拿掉假分人，僅保留停頓與真實聲學標記） ====================
+  function formatObjectiveJapanese(segments, rawText) {
+    const cleanFix = (s) => s
+      .replace(/二次三次|2時3時|二時三時/g, 'にじさんじ')
+      .trim();
+
+    if (segments && segments.length > 1) {
+      const pieces = [];
+      for (let i = 0; i < segments.length; i++) {
+        const segTxt = cleanFix(segments[i].text);
+        if (!segTxt) continue;
+        if (i > 0) {
+          const gap = segments[i].start - segments[i - 1].end;
+          pieces.push(gap > 0.35 ? ` / ${segTxt}` : ` ${segTxt}`);
+        } else {
+          pieces.push(segTxt);
+        }
+      }
+      return pieces.join('').trim();
+    }
+    return cleanFix(rawText);
+  }
+
   function flushOrderedResults() {
     while (completedSeqMap.has(nextExpectedSeq)) {
       const item = completedSeqMap.get(nextExpectedSeq);
@@ -1319,54 +1671,23 @@
       nextExpectedSeq = item.seqEnd + 1;
 
       if (item && item.rawJa) {
-        const maxSpeakers = parseInt(speakerCountSelect.value) || 3;
-        const formattedJa = splitSpeakersInJapanese(item.segments, item.rawJa, item.panTag, maxSpeakers);
+        const formattedJa = formatObjectiveJapanese(item.segments, item.rawJa);
+        if (!formattedJa) continue;
 
-        lastConfirmedJaTail = item.rawJa.slice(-24);
+        // 僅以通過信心分數過濾的乾淨日文更新下一句 Prompt 尾端
+        lastConfirmedJaTail = item.rawJa.slice(-26);
+        refreshWhisperPromptPreview();
 
-        jaBufferForGt.push(formattedJa);
-        jaText.innerText = jaBufferForGt.join(' ｜ ');
+        jaBufferForStage2.push({ text: formattedJa, acousticTag: item.acousticTag });
+        jaText.innerText = jaBufferForStage2.map(x => x.text).join(' ｜ ');
 
         badgeJa.className = 'badge active';
-        badgeJa.innerText = `1. 日文: 已累積 ${jaBufferForGt.length} 句`;
+        badgeJa.innerText = `1. 日文: 已累積 ${jaBufferForStage2.length} 段`;
       }
     }
   }
 
-  function splitSpeakersInJapanese(segments, rawText, panTag, maxSpeakers) {
-    let cleanRaw = rawText
-      .replace(/二次三次|2時3時|二時三時/g, 'にじさんじ')
-      .replace(/(だよね|ですね|ますね|ましたね|かな|かも|じゃん|でしょ|ますよ|ですよ|だなぁ|だな|わよ|のよ)(?![、。！？\/])/g, '$1、');
-
-    if (maxSpeakers <= 1) return cleanRaw.trim();
-
-    const turnChangeRegex = /^(いや|えっ|あ、|あー|うん|そう|マジ|ほんと|えー|はい|なるほど|でも|じゃあ|ちなみに|お、|ん？)/;
-    let parts = [];
-
-    if (segments && segments.length > 0) {
-      for (let i = 0; i < segments.length; i++) {
-        let segText = segments[i].text.trim().replace(/二次三次|2時3時/g, 'にじさんじ');
-        if (!segText) continue;
-
-        if (i > 0) {
-          const gap = segments[i].start - segments[i - 1].end;
-          if (gap > 0.28 || turnChangeRegex.test(segText)) {
-            currentSpeakerIdx = (currentSpeakerIdx % maxSpeakers) + 1;
-          }
-        }
-        const speakerLabel = `[話者${currentSpeakerIdx}]`;
-        if (parts.length > 0 && parts[parts.length - 1].startsWith(speakerLabel)) {
-          parts[parts.length - 1] += ' ' + segText;
-        } else {
-          parts.push(`${speakerLabel}${segText}`);
-        }
-      }
-      return parts.join(' / ');
-    }
-    return `[話者${currentSpeakerIdx}(${panTag})]${cleanRaw}`;
-  }
-
-  // ==================== Stage 2: Google 初翻 ====================
+  // ==================== Stage 2: Google 初翻（純視覺預覽，徹底隔離不送進 Stage 3） ====================
   function renderGtPreviewList() {
     zhDraftList.innerHTML = '';
     gtPreviewHistory.forEach((item, idx) => {
@@ -1378,64 +1699,90 @@
     });
   }
 
-  function startStage2GtLoop() {
-    const zhSec = parseFloat(zhIntervalInput.value) || 9.0;
+  function startStage2Loop() {
+    const zhSec = parseFloat(zhIntervalInput.value) || 8.0;
     gtRemainingSec = zhSec;
 
     gtCountdownTimer = setInterval(() => {
       if (!isRunning || isPaused) return;
       gtRemainingSec = Math.max(0, +(gtRemainingSec - 1).toFixed(1));
-      badgeGt.innerText = `2. Google初翻: ${gtRemainingSec}s`;
+      badgeGt.innerText = `2. 初翻預覽: ${gtRemainingSec}s`;
     }, 1000);
 
     gtTimer = setInterval(async () => {
       if (!isRunning || isPaused) return;
-      gtRemainingSec = parseFloat(zhIntervalInput.value) || 9.0;
-      if (jaBufferForGt.length === 0) return;
+      gtRemainingSec = parseFloat(zhIntervalInput.value) || 8.0;
+      if (jaBufferForStage2.length === 0) return;
 
-      const combinedJaWithTags = jaBufferForGt.join(' / ');
-      const cleanJaForGt = combinedJaWithTags.replace(/\[話者\d+(\([^\)]+\))?\]/g, '').trim();
-      jaBufferForGt = [];
+      const items = [...jaBufferForStage2];
+      jaBufferForStage2 = [];
 
-      jaPrevText.innerText = `[已送翻日文] ${combinedJaWithTags}`;
-      jaText.innerText = '(監聽下一句日文中...)';
+      const jaClean = items.map(x => x.text).join(' / ');
+      const jaWithCues = items.map(x => x.acousticTag ? `[${x.acousticTag}] ${x.text}` : x.text).join('\n');
 
+      jaPrevText.innerText = `[已送譯日文] ${jaClean}`;
+      jaText.innerText = '(人聲頻段 VAD 監聽下一句中...)';
+
+      // 非同步取得 Google 初翻純視覺預覽（就算初翻失敗也不影響 Stage 3 AI 直譯）
+      let gtZh = '';
       try {
         badgeGt.className = 'badge active';
-        badgeGt.innerText = '2. Google初翻: 翻譯中...';
+        badgeGt.innerText = '2. 初翻預覽: 更新中...';
 
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=zh-TW&dt=t&q=${encodeURIComponent(cleanJaForGt)}`;
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=zh-TW&dt=t&q=${encodeURIComponent(jaClean)}`;
         const res = await fetch(url);
         const data = await res.json();
-        const gtZh = data[0].map(item => item[0]).join('');
+        gtZh = data[0].map(item => item[0]).join('');
 
         gtPreviewHistory.push(gtZh);
         if (gtPreviewHistory.length > 3) gtPreviewHistory.shift();
         renderGtPreviewList();
-
-        draftBufferForAi.push({ ja: combinedJaWithTags, gt: gtZh });
-        const targetBatch = parseInt(polishBatchInput.value) || 2;
-        badgeAi.innerText = `3. AI潤飾: ${draftBufferForAi.length}/${targetBatch}`;
-
-        if (draftBufferForAi.length >= targetBatch) {
-          const batchToPolish = [...draftBufferForAi];
-          draftBufferForAi = [];
-          runStage3AiPolish(batchToPolish);
-        }
       } catch (err) {
-        logDiag(`初翻異常: ${err.message}`, true);
+        badgeGt.innerText = '2. 初翻預覽: 略過';
+      }
+
+      batchBufferForAi.push({ jaWithCues, jaClean, gtPreview: gtZh });
+      const targetBatch = parseInt(polishBatchInput.value) || 2;
+      badgeAi.innerText = `3. AI直譯潤飾: ${batchBufferForAi.length}/${targetBatch}`;
+
+      if (batchBufferForAi.length >= targetBatch) {
+        const batchToPolish = [...batchBufferForAi];
+        batchBufferForAi = [];
+        // 串接 Promise 鏈確保 SOV 未完句與上下文嚴格照順序處理
+        aiPolishChain = aiPolishChain.then(() => runStage3AiDirectTranslate(batchToPolish));
       }
     }, zhSec * 1000);
   }
 
-  // ==================== Stage 3: AI 深度潤飾 ====================
-  function appendPolishedMessage(text) {
+  // ==================== Stage 3: AI 日文直譯潤飾（去 GT 污染 ＋ SOV 未完句縫合 ＋ 中日成對上下文） ====================
+  function detectIncompleteJapaneseEnding(jaTextStr) {
+    const trimmed = jaTextStr.replace(/[\s/]+$/g, '').trim();
+    if (!trimmed) return { isIncomplete: false, tailFragment: '' };
+
+    const incompleteRegex = /(けど|けれど|けれども|から|のに|ので|んだけど|んですが|んで|って|っていう|というか|っていうか|て|で|し|ながら|たり|が|は|を|に|の|、)$/;
+    if (!incompleteRegex.test(trimmed)) {
+      return { isIncomplete: false, tailFragment: '' };
+    }
+
+    // 擷取最後一個句號或斜線之後的未完尾句（上限 40 字）交給下一輪續接
+    const parts = trimmed.split(/[。！？\/]/);
+    const lastClause = (parts[parts.length - 1] || '').trim();
+    return {
+      isIncomplete: true,
+      tailFragment: lastClause.slice(-40)
+    };
+  }
+
+  function appendPolishedMessage(text, isTrailingIncomplete = false, modelUsed = '') {
     zhPolishScroll.querySelectorAll('.ai-msg-item.latest').forEach(el => el.classList.remove('latest'));
 
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const item = document.createElement('div');
     item.className = 'ai-msg-item latest';
-    item.innerHTML = `<span class="ai-time">[${timeStr}]</span>${text.replace(/\n/g, '<br>')}`;
+
+    const sovTag = isTrailingIncomplete ? '<span class="sov-badge">尾句待續接</span>' : '';
+    const modelTag = modelUsed ? `<span class="ai-time">(${escapeHtml(modelUsed)})</span>` : '';
+    item.innerHTML = `<span class="ai-time">[${timeStr}]</span>${modelTag}${sovTag}<br>${escapeHtml(text).replace(/\n/g, '<br>')}`;
 
     const isNearBottom = (zhPolishScroll.scrollHeight - zhPolishScroll.scrollTop - zhPolishScroll.clientHeight) < 80;
     zhPolishScroll.appendChild(item);
@@ -1457,85 +1804,127 @@
     scrollHint.innerText = isNearBottom ? '自動置底' : '瀏覽舊紀錄中';
   });
 
-  async function runStage3AiPolish(batch) {
+  async function runStage3AiDirectTranslate(batch) {
     const speakerCount = parseInt(speakerCountSelect.value) || 3;
     const glossary = glossaryInput.value.trim();
-    const contextStr = recentPolishedContext.slice(-2).join('\n');
+    const liveTopic = liveTopicInput.value.trim() || '未指定（請依對話上下文與術語表判斷）';
 
-    const rawJaBlock = batch.map((b, idx) => `[日文段落${idx + 1}]: ${b.ja}`).join('\n');
-    const rawGtBlock = batch.map((b, idx) => `[初翻參考${idx + 1}]: ${b.gt}`).join('\n');
+    const currentJaCuesBlock = batch.map((b, idx) => `段落${idx + 1}：\n${b.jaWithCues}`).join('\n\n');
+    const currentJaCleanAll = batch.map(b => b.jaClean).join(' / ');
+
+    // 檢查日文 SOV 未完句（述語待機）
+    const prevPending = pendingIncompleteJa;
+    const endCheck = detectIncompleteJapaneseEnding(currentJaCleanAll);
+    pendingIncompleteJa = endCheck.isIncomplete ? endCheck.tailFragment : '';
+
+    // 組裝近 3 輪「中日成對上下文」
+    const pairedContextStr = recentPairedContext.length > 0
+      ? recentPairedContext.slice(-3).map((c, i) => `[前文${i + 1}]\n日：${c.ja}\n中：${c.zh}`).join('\n')
+      : '（無前文，直播剛開始）';
 
     const speakerInstruction = speakerCount > 1
-      ? `目前為 ${speakerCount}人交談直播。請依據日文人稱（俺/僕/私）、語氣與【專屬術語表】拆分不同說話者並標註（能辨識身分時直接標如 [北見]、[魁星]、[ネス]；否則標 [話者1]、[話者2]），換人講話請換行。`
-      : `目前為單人直播/音聲，請整理為自然連貫的台灣繁體中文口語。`;
+      ? `目前為 ${speakerCount} 人交談直播。請綜合「聲學提示（如低沉/中音/偏高與左右聲道）」、「日文人稱（俺/僕/私）」、「關西腔或敬語等語癖」與【專屬術語與角色表】判斷說話者：
+   - 若能明確辨識成員，標註如 [北見]、[魁星]、[ネス]；若無法確定，僅在確實換人對話時換行並標 [話者A] / [話者B]。
+   - 切勿將同一人的連續換氣獨白強行拆成多人。`
+      : `目前為單人直播或音聲，請整理為自然連貫的台灣繁體中文口語，不需要加說話者括號標籤。`;
 
-    const systemPrompt = `你是專業的日本 VTuber 直播同步口譯潤飾專家。
-任務：
-1. 請以「日文原句」為核心翻譯基準，參考「初翻」但絕不盲從機翻誤譯。
-2. 因為音訊切段有 0.4 秒重疊，段落銜接處若出現重複詞語請自動去重縫合。
-3. ${speakerInstruction}
-4. 嚴格只輸出潤飾後的台灣繁體中文台詞，不要加任何思考過程或說明。
+    const systemPrompt = `你是精通日本 VTuber 直播語境與同音詞糾錯的資深同步口譯員。
+核心原則：
+1. 請直接從「日文原句」翻譯成自然流暢的台灣繁體中文口語，精準還原笑點、吐槽、否定語尾與語氣助詞。
+2. 音訊切段之間有 0.4 秒重疊，段落銜接處若出現重複字詞請自動去重縫合。
+3. 請根據【今日直播簡報】與【專屬術語表】修正語音辨識常見的日文同音錯字（如「改正」實為「魁星」、「来た目」實為「北見」）。
+4. ${speakerInstruction}
+5. 嚴格只輸出翻譯潤飾後的台灣繁體中文台詞，不可輸出任何前言、註解、思考過程或日文原文。
 
-【專屬術語與成員表】
+【今日直播簡報】
+${liveTopic}
+
+【專屬術語與角色語癖表】
 ${glossary}
 
-【前文脈絡】
-${contextStr}`;
+【近 3 輪中日成對上下文】
+${pairedContextStr}`;
 
-    const userPrompt = `${rawJaBlock}\n\n${rawGtBlock}\n\n請輸出縫合潤飾後的台灣繁體中文：`;
+    let userPrompt = '';
+    if (prevPending) {
+      userPrompt += `【上輪未完尾句（請與下方本輪開頭自然銜接，若原本述語在本輪才出現否定或轉折請準確翻出）】\n${prevPending}\n\n`;
+    }
+    userPrompt += `【本輪日文原句（含停頓 / 與客觀聲學線索）】\n${currentJaCuesBlock}\n\n`;
+    if (endCheck.isIncomplete) {
+      userPrompt += `（提示：本輪最後一句日文尚未說完，請自然暫譯至目前為止的意思，勿自行腦補後半結局。）\n`;
+    }
+    userPrompt += `請直接輸出台灣繁體中文口譯潤飾結果：`;
 
     badgeAi.className = 'badge polish';
-    badgeAi.innerText = '3. AI潤飾: 處理中...';
+    badgeAi.innerText = '3. AI直譯潤飾: 翻譯中...';
 
     let polishedText = '';
+    let usedModelLabel = '';
     const preferGemini = polishEngineSelect.value === 'gemini_first' && geminiKeyInput.value.trim() !== '';
 
     try {
       if (preferGemini) {
         try {
-          polishedText = await callGeminiTextPolish(systemPrompt, userPrompt);
+          const res = await callGeminiTextPolish(systemPrompt, userPrompt);
+          polishedText = res.text;
+          usedModelLabel = res.model;
         } catch (e) {
-          polishedText = await callGroqWithFallback(systemPrompt, userPrompt);
+          const res = await callGroqChatRoundRobin(systemPrompt, userPrompt);
+          polishedText = res.text;
+          usedModelLabel = res.model;
         }
       } else {
-        polishedText = await callGroqWithFallback(systemPrompt, userPrompt);
+        const res = await callGroqChatRoundRobin(systemPrompt, userPrompt);
+        polishedText = res.text;
+        usedModelLabel = res.model;
       }
 
       polishedText = polishedText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 
       if (polishedText) {
-        appendPolishedMessage(polishedText);
-        recentPolishedContext.push(polishedText);
-        if (recentPolishedContext.length > 3) recentPolishedContext.shift();
+        appendPolishedMessage(polishedText, endCheck.isIncomplete, usedModelLabel);
+        recentPairedContext.push({ ja: currentJaCleanAll.slice(-160), zh: polishedText });
+        if (recentPairedContext.length > 3) recentPairedContext.shift();
 
         fullTranscriptLog.push({
           time: new Date().toLocaleTimeString(),
-          ja: batch.map(b => b.ja).join(' '),
-          gt: batch.map(b => b.gt).join(' '),
+          ja: currentJaCuesBlock.replace(/\n/g, ' | '),
+          gt: batch.map(b => b.gtPreview).filter(Boolean).join(' '),
           ai: polishedText
         });
       }
     } catch (err) {
-      appendPolishedMessage(`[潤飾異常: ${err.message}]`);
+      appendPolishedMessage(`[AI 潤飾異常: ${err.message}]`, false, 'ERR');
     } finally {
       const targetBatch = parseInt(polishBatchInput.value) || 2;
       badgeAi.className = 'badge';
-      badgeAi.innerText = `3. AI潤飾: ${draftBufferForAi.length}/${targetBatch}`;
+      badgeAi.innerText = `3. AI直譯潤飾: ${batchBufferForAi.length}/${targetBatch}`;
     }
   }
 
-  async function callGroqWithFallback(sysPrompt, usrPrompt) {
-    const groqKey = getNextGroqKey();
-    const selected = groqModelSelect.value;
+  // Stage 3 Groq 跨模型輪詢（Round-Robin，善用每個模型獨立的 100 RPD 額度池）
+  async function callGroqChatRoundRobin(sysPrompt, usrPrompt) {
+    const keys = getGroqKeys();
+    const groqKey = keys[groqChatKeyCursor % keys.length];
+    groqChatKeyCursor++;
 
-    let candidates = [];
-    if (selected !== 'auto') candidates.push(selected);
-    if (availableGroqChatModels.length > 0) candidates.push(...availableGroqChatModels);
-    candidates.push('llama-3.1-8b-instant', 'gemma2-9b-it', 'llama3-8b-8192', 'llama3-70b-8192', 'qwen-qwq-32b');
-    candidates = [...new Set(candidates)];
+    const selected = groqModelSelect.value;
+    let pool = [];
+    if (selected !== 'auto') {
+      pool.push(selected);
+    } else if (availableGroqChatModels.length > 0) {
+      pool = [...availableGroqChatModels];
+    } else {
+      pool = ['qwen/qwen3-32b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
+    }
+    pool = [...new Set(pool)];
+
+    // 從輪詢游標開始嘗試，讓請求平均分散到各個可用模型
+    const startIdx = selected === 'auto' ? (groqChatModelCursor++ % pool.length) : 0;
+    const orderedCandidates = [...pool.slice(startIdx), ...pool.slice(0, startIdx)];
 
     let lastError = null;
-    for (const modelId of candidates) {
+    for (const modelId of orderedCandidates) {
       try {
         const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
@@ -1552,17 +1941,19 @@ ${contextStr}`;
         }
         const data = await res.json();
         const content = (data.choices?.[0]?.message?.content || '').trim();
-        if (content) return content;
+        if (content) {
+          return { text: content, model: modelId.split('/').pop().slice(0, 18) };
+        }
       } catch (err) {
         lastError = err;
       }
     }
-    throw lastError || new Error('所有候選 Groq 模型皆無法呼叫');
+    throw lastError || new Error('所有候選 Groq 對話模型皆無法呼叫');
   }
 
   async function callGeminiTextPolish(sysPrompt, usrPrompt) {
     const geminiKey = geminiKeyInput.value.split(',')[0].trim();
-    const model = geminiModelInput.value.trim() || 'gemini-3.8-flash';
+    const model = geminiModelInput.value.trim() || 'gemini-2.5-flash';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiKey}`;
     const res = await fetch(url, {
       method: 'POST',
@@ -1573,9 +1964,13 @@ ${contextStr}`;
       })
     });
     if (!res.ok) throw new Error((await res.json()).error?.message || res.statusText);
-    return ((await res.json()).candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    return {
+      text: ((await res.json()).candidates?.[0]?.content?.parts?.[0]?.text || '').trim(),
+      model: model.slice(0, 18)
+    };
   }
 
+  // ==================== 16kHz 16-bit PCM WAV 編碼器 ====================
   function encodeWAV(samples, sampleRate = 16000) {
     const dataSize = samples.length * 2;
     const buffer = new ArrayBuffer(44 + dataSize);
@@ -1607,6 +2002,7 @@ ${contextStr}`;
     return new Blob([buffer], { type: 'audio/wav' });
   }
 
+  // ==================== 暫停 / 停止 / 匯出 / PiP 懸浮窗 ====================
   function togglePause() {
     if (!isRunning) return;
     isPaused = !isPaused;
@@ -1621,7 +2017,7 @@ ${contextStr}`;
       if (audioContext && audioContext.state === 'suspended') audioContext.resume();
       pauseBtn.innerText = '暫停收音';
       vadStateLabel.innerText = '[靜音待機]';
-      logDiag('已恢復即時收音監聽。');
+      logDiag('已恢復人聲頻段 VAD 監聽。');
     }
   }
 
@@ -1638,6 +2034,8 @@ ${contextStr}`;
       try { processorNode.disconnect(); } catch (e) {}
       processorNode = null;
     }
+    vadAnalyser = null;
+    vadTimeBuf = null;
     if (mediaStream) {
       mediaStream.getTracks().forEach(t => t.stop());
       mediaStream = null;
@@ -1653,7 +2051,7 @@ ${contextStr}`;
 
     volBar.style.width = '0%';
     volBar.classList.remove('speaking');
-    volVal.innerText = '0%';
+    volVal.innerText = '0.000';
     vadStateLabel.innerText = '[已停止]';
 
     startTabBtn.disabled = false;
@@ -1670,15 +2068,15 @@ ${contextStr}`;
 
   function handleExport() {
     if (fullTranscriptLog.length === 0) {
-      logDiag('目前尚無已完成的潤飾紀錄可匯出。', true);
+      logDiag('目前尚無已完成的 AI 潤飾紀錄可匯出。', true);
       return;
     }
     const lines = fullTranscriptLog.map(item =>
-      `[${item.time}]\n日文(含分人)：${item.ja}\n初翻：${item.gt}\n潤飾：${item.ai}\n----------------------------------------`
+      `[${item.time}]\n日文(含聲學線索)：${item.ja}\n初翻預覽：${item.gt}\nAI直譯潤飾：\n${item.ai}\n----------------------------------------`
     ).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines], { type: 'text/plain;charset=utf-8' }));
-    a.download = `YT直播字幕_${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `YT直播字幕_v8_${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
   }
 
@@ -1688,7 +2086,7 @@ ${contextStr}`;
       return;
     }
     try {
-      pipWindowRef = await window.documentPictureInPicture.requestWindow({ width: 680, height: 350 });
+      pipWindowRef = await window.documentPictureInPicture.requestWindow({ width: 680, height: 360 });
       [...document.styleSheets].forEach((ss) => {
         try {
           const style = document.createElement('style');
@@ -1724,13 +2122,14 @@ ${contextStr}`;
     }
   }
 
+  // ==================== 綁定事件 ====================
   startMicBtn.addEventListener('click', handleStartMic);
   startMicBtn.addEventListener('touchend', handleStartMic);
   startTabBtn.addEventListener('click', handleStartTab);
   calibrateBtn.addEventListener('click', calibrateAmbientNoise);
   pauseBtn.addEventListener('click', togglePause);
   stopBtn.addEventListener('click', stopPipeline);
-  saveBtn.addEventListener('click', () => { saveSettings(); logDiag('所有設定已儲存至本機瀏覽器。'); });
+  saveBtn.addEventListener('click', () => { saveSettings(); logDiag('所有 v8 設定與術語表已儲存至本機瀏覽器。'); });
   pipBtn.addEventListener('click', handlePip);
   exportBtn.addEventListener('click', handleExport);
 </script>
